@@ -1,0 +1,83 @@
+{
+  "name": "@lc/ali-map",
+  "version": "0.0.7",
+  "description": "The LCAI component for AMap.",
+  "keywords": [],
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://codeup.aliyun.com/lcai/lcai/shango-ui.git"
+  },
+  "homepage": "https://codeup.aliyun.com/lcai/lcai/shango-ui/tree/master/packages-0/rc-amap",
+  "bugs": "https://codeup.aliyun.com/lcai/lcai/shango-ui",
+  "author": {
+    "name": "Jianchun Wang",
+    "email": "justnewbee@gmail.com"
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md"
+  ],
+  "devDependencies": {
+    "@babel/cli": "^7.28.0",
+    "@babel/core": "^7.28.0",
+    "@babel/plugin-transform-react-jsx": "^7.27.1",
+    "@babel/plugin-transform-runtime": "^7.28.0",
+    "@babel/preset-env": "^7.28.0",
+    "@babel/preset-flow": "^7.27.1",
+    "@babel/preset-react": "^7.27.1",
+    "@babel/preset-typescript": "^7.27.1",
+    "@chromatic-com/storybook": "^4.1.0",
+    "@kcuf/demo-rc": "^0.4.9",
+    "@kcuf/ts-config": "^0.0.1",
+    "@storybook/addon-docs": "^9.1.2",
+    "@storybook/addon-links": "^9.1.2",
+    "@storybook/react-vite": "^9.1.2",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^19.1.7",
+    "antd": "^5.27.0",
+    "babel-plugin-styled-components": "^2.1.4",
+    "cropperjs": "^1.6.2",
+    "cross-env": "^10.0.0",
+    "react": "^18.3.1",
+    "rimraf": "^6.0.1",
+    "storybook": "^9.1.2",
+    "styled-components": "^6.1.19",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "@babel/runtime": "^7.x",
+    "antd": "^5.x",
+    "react": "^18.x",
+    "react-dom": "^18.2.0",
+    "styled-components": "^6.x"
+  },
+  "dependencies": {
+    "@amap/amap-jsapi-loader": "^1.0.1",
+    "@amap/amap-jsapi-types": "^0.0.15",
+    "@kcuf-hook/use-is-unmounted": "^0.0.1",
+    "@kcuf/mere-dom": "^0.0.4",
+    "@lc/error-prompt": "^0.1.35",
+    "@lc/fork-console-base-theme": "^0.1.22",
+    "@lc/rc-cropper": "^0.1.31",
+    "@lc/rc-icon": "^0.1.29",
+    "core-js": "^3.45.0",
+    "immer": "^10.1.1"
+  },
+  "scripts": {
+    "start": "storybook dev -p 6006",
+    "build:clean": "rimraf dist",
+    "build:esm": "ESM=1 babel src -d dist/esm --extensions .ts,.tsx --source-maps",
+    "build:cjs": "ESM=0 babel src -d dist/cjs --extensions .ts,.tsx",
+    "build:types": "tsc -rootDir src --outDir dist/types --declaration --noEmit false --emitDeclarationOnly --isolatedModules false",
+    "build:sb": "storybook build",
+    "build": "pnpm build:esm && pnpm build:cjs && pnpm build:types",
+    "watch": "pnpm build:esm -w",
+    "prepublishOnly": "pnpm build:clean && pnpm build"
+  }
+}

@@ -1,2 +1,3 @@
-# ali-map
-基于react-hook的高德地图前端组件
+# @lc/rc-amap
+
+[高德地图 JS API 2.0](https://lbs.amap.com/api/javascript-api-v2/summary)

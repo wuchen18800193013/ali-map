@@ -1,0 +1,55 @@
+{
+  "presets": [
+    "@babel/preset-flow",
+    "@babel/preset-typescript",
+    [
+      "@babel/preset-env",
+      {
+        "targets": {
+          "browsers": [
+            "last 2 Chrome versions",
+            "last 2 Firefox versions",
+            "last 2 Safari versions",
+            "last 2 Edge versions"
+          ]
+        },
+        "useBuiltIns": "usage",
+        "corejs": 3
+      }
+    ],
+    [
+      "@babel/preset-react",
+      {
+        "runtime": "automatic", // 自动导入JSX转换函数
+        "development": false     // 开发模式自动设置为true
+      }
+    ]
+  ],
+  "plugins": [
+    [
+      "@babel/plugin-transform-runtime",
+      {
+        "regenerator": true,
+        "corejs": false,
+        "helpers": true
+      }
+    ]
+  ],
+  "exclude": [
+    "node_modules/**"  // 排除node_modules目录
+  ],
+  "env": {
+    "test": {          // 测试环境特殊配置
+      "presets": [
+        [
+          "@babel/preset-env",
+          {
+            "targets": {
+              "node": "current"
+            }
+          }
+        ]
+      ]
+    }
+  }
+}
